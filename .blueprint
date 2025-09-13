@@ -1,0 +1,21 @@
+created:
+    - database/factories/ConferenceFactory.php
+    - database/factories/VenueFactory.php
+    - database/factories/SpeakerFactory.php
+    - database/factories/TalkFactory.php
+    - database/migrations/2025_09_13_064422_create_conferences_table.php
+    - database/migrations/2025_09_13_064423_create_venues_table.php
+    - database/migrations/2025_09_13_064424_create_speakers_table.php
+    - database/migrations/2025_09_13_064425_create_talks_table.php
+    - database/migrations/2025_09_13_064426_create_conference_speakers_table.php
+    - database/migrations/2025_09_13_064427_create_conference_talks_table.php
+    - app/Models/Conference.php
+    - app/Models/Venue.php
+    - app/Models/Speaker.php
+    - app/Models/Talk.php
+models:
+    User: {  }
+    Conference: { name: string, region: string, description: string, location: string, starts_at: datetime, ends_at: datetime, status: string, venue_id: unsignedBigInteger, relationships: { belongsTo: Venue, belongsToMany: 'Speakers, Talks' } }
+    Venue: { name: string, city: string, country: string, address: string, postal_code: string, phone: string, relationships: { hasMany: Conferences } }
+    Speaker: { name: string, email: string, phone: string, bio: string, conference_id: unsignedBigInteger, relationships: { belongsTo: Conference, hasMany: Talks } }
+    Talk: { name: string, title: string, description: text, speaker_id: unsignedBigInteger, conference_id: unsignedBigInteger, relationships: { belongsTo: 'Speaker, Conference' } }
